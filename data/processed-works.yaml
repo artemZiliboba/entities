@@ -1,7 +1,7 @@
 version: 1
 source_of_truth: "data/works/"
-master_sha: "79eefab7895c7a83435a9f9cc4e5f57bb096c595"
-work_count: 271
+master_sha: "bc87fae319e56dd1be900c4b46432aebc2cf5d2f"
+work_count: 272
 note: >
   Централизованный реестр уже обработанных произведений. При добавлении нового
   произведения в data/works/ этот файл должен обновляться в том же pull request.
@@ -1057,3 +1057,6 @@ works:
   - id: glass-coffin-grimm-khm163-1857
     tradition: german-folklore
     path: data/works/german-folklore/glass-coffin-grimm-khm163-1857.yaml
+  - id: sea-hare-grimm-khm191-1857
+    tradition: german-folklore
+    path: data/works/german-folklore/sea-hare-grimm-khm191-1857.yaml
