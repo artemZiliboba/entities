@@ -135,7 +135,7 @@ function entityView(workId, entityId) {
   // Only known filenames from GROUPS are emitted; never interpolate raw entity data in a URL.
   const typeIconFile = GROUPS.find(([id]) => id === entity.type)?.[2];
   const typeIconMarkup = typeIconFile
-    ? `<img class="reader-type-png" src="assets/icons/${typeIconFile}" width="28" height="28" alt="" aria-hidden="true" decoding="async">`
+    ? `<img class="reader-type-png" src="assets/icons/${typeIconFile}" width="48" height="48" alt="" aria-hidden="true" decoding="async">`
     : '';
   // Semantic icons distinguish the three primary chips without relying on color alone.
   const detailIcons = [
@@ -157,7 +157,7 @@ function entityView(workId, entityId) {
         </nav></div>
       <details class="reader-metadata" ${window.matchMedia('(min-width:801px)').matches ? 'open' : ''}>
         <summary>Дополнительные сведения</summary>
-        <dl class="reader-details">${details.map(([label,value], i) => `<div class="reader-detail ${i < 3 ? ['reader-detail--type', 'reader-detail--work', 'reader-detail--tradition'][i] : 'reader-detail--extra'}${i === 0 && typeIconFile ? ' reader-detail--icon-only' : ''}"${i === 0 && typeIconFile ? ` tabindex="0" aria-label="Тип: ${escapeHtml(value)}" data-type-tooltip="Тип: ${escapeHtml(value)}"` : ''}><dt>${escapeHtml(label)}</dt><dd>${i < 3 ? `<span class="reader-detail-icon" aria-hidden="true">${detailIcons[i]}</span>` : ''}<span class="reader-detail-value">${escapeHtml(value || '—')}</span></dd></div>`).join('')}</dl>
+        <dl class="reader-details">${details.map(([label,value], i) => `<div class="reader-detail ${i < 3 ? ['reader-detail--type', 'reader-detail--work', 'reader-detail--tradition'][i] : 'reader-detail--extra'}${i === 0 && typeIconFile ? ' reader-detail--emblem' : ''}"><dt>${escapeHtml(label)}</dt><dd>${i < 3 ? `<span class="reader-detail-icon" aria-hidden="true">${detailIcons[i]}</span>` : ''}${i === 0 && typeIconFile ? `<span class="reader-type-caption"><span class="reader-type-kicker">Тип сущности</span><span class="reader-detail-value">${escapeHtml(value || '—')}</span></span>` : `<span class="reader-detail-value">${escapeHtml(value || '—')}</span>`}</dd></div>`).join('')}</dl>
       </details>
       <div class="reader-scroll" tabindex="0" aria-label="Прокручиваемое описание сущности">
         <p id="readerDescription">${escapeHtml(entity.description || 'Описание пока не добавлено.')}</p>
