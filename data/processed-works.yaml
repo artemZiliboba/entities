@@ -1,7 +1,7 @@
 version: 1
 source_of_truth: "data/works/"
-master_sha: "bc87fae319e56dd1be900c4b46432aebc2cf5d2f"
-work_count: 272
+master_sha: "d4529b7a726c8880b9788d81bfa982084da23f08"
+work_count: 273
 note: >
   Централизованный реестр уже обработанных произведений. При добавлении нового
   произведения в data/works/ этот файл должен обновляться в том же pull request.
@@ -1060,3 +1060,6 @@ works:
   - id: sea-hare-grimm-khm191-1857
     tradition: german-folklore
     path: data/works/german-folklore/sea-hare-grimm-khm191-1857.yaml
+  - id: mythology-of-mindanao-cole-1916
+    tradition: moro-folklore
+    path: data/works/moro-folklore/mythology-of-mindanao-cole-1916.yaml
