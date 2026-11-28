@@ -649,100 +649,68 @@ body.reader-open{overflow:hidden}
   .home-hero .intro{max-width:54ch}
 }
 
-/* Type metadata: icon-only chip, aligned with neighboring text chips.
-   Image stays clipped inside its inset; tooltip lives on the outer chip. */
+/* The entity type is a game-style inventory emblem:
+   a readable illustration, its permanent label, and a stronger surface.
+   Original PNGs contain generous transparent padding; the bounded zoom
+   makes their actual artwork legible without altering repository assets. */
 @media (min-width:801px){
-  .reader-metadata .reader-detail--icon-only{
-    position:relative;
-    z-index:2;
+  .reader-metadata .reader-detail--emblem{
     box-sizing:border-box;
-    width:36px;
-    height:36px;
-    min-height:36px;
-    flex:0 0 36px;
-    padding:3px;
-    border-radius:999px;
-    overflow:visible;
-    outline-offset:3px;
-  }
-  .reader-metadata .reader-details > .reader-detail--icon-only:first-child{
-    padding:3px;
-  }
-  .reader-metadata .reader-detail--icon-only dd{
-    display:flex;
-    width:100%;
-    height:100%;
-    align-items:center;
-    justify-content:center;
-    gap:0;
-  }
-  .reader-metadata .reader-detail--icon-only .reader-detail-value{
-    position:absolute;
-    width:1px;
-    height:1px;
-    padding:0;
-    margin:-1px;
-    overflow:hidden;
-    clip:rect(0,0,0,0);
-    white-space:nowrap;
-    border:0;
-  }
-  .reader-metadata .reader-detail--icon-only .reader-detail-icon{
-    display:flex;
-    width:30px;
-    height:30px;
-    flex:0 0 30px;
-    align-items:center;
-    justify-content:center;
-    border-radius:50%;
-    background:rgba(255,255,255,.55);
-    overflow:hidden;
-  }
-  :root[data-theme="dark"] .reader-metadata .reader-detail--icon-only .reader-detail-icon{
-    background:rgba(255,255,255,.10);
-  }
-  .reader-metadata .reader-detail--icon-only .reader-type-png{
-    display:block;
-    width:28px;
-    height:28px;
+    min-height:58px;
     max-width:100%;
-    max-height:100%;
+    border-radius:999px;
+    overflow:hidden;
+  }
+  .reader-metadata .reader-details > .reader-detail--emblem:first-child{
+    padding:3px 15px 3px 4px;
+  }
+  .reader-metadata .reader-detail--emblem dd{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    min-width:0;
+  }
+  .reader-metadata .reader-detail--emblem .reader-detail-icon{
+    display:flex;
+    width:50px;
+    height:50px;
+    flex:0 0 50px;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.25);
+    background:rgba(255,255,255,.42);
+  }
+  :root[data-theme="dark"] .reader-metadata .reader-detail--emblem .reader-detail-icon{
+    border-color:rgba(255,255,255,.12);
+    background:rgba(255,255,255,.09);
+  }
+  .reader-metadata .reader-detail--emblem .reader-type-png{
+    display:block;
+    width:48px;
+    height:48px;
+    max-width:none;
+    max-height:none;
     flex:none;
     object-fit:contain;
     object-position:center;
+    transform:scale(1.6);
   }
-  .reader-metadata .reader-detail--icon-only::after{
-    content:attr(data-type-tooltip);
-    position:absolute;
-    left:0;
-    top:calc(100% + 8px);
-    z-index:3;
-    width:max-content;
-    max-width:min(240px,70vw);
-    padding:7px 11px;
-    border:1px solid var(--line);
-    border-radius:5px;
-    background:var(--paper);
-    color:var(--ink);
-    font:12px/1.4 var(--sans);
-    white-space:normal;
-    box-shadow:0 5px 18px rgba(0,0,0,.22);
-    opacity:0;
-    visibility:hidden;
-    pointer-events:none;
-    transform:translateY(-3px);
-    transition:opacity .15s ease,transform .15s ease,visibility .15s;
+  .reader-metadata .reader-type-caption{
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    gap:2px;
   }
-  .reader-metadata .reader-detail--icon-only:hover::after,
-  .reader-metadata .reader-detail--icon-only:focus-visible::after{
-    opacity:1;
-    visibility:visible;
-    transform:translateY(0);
+  .reader-metadata .reader-type-kicker{
+    font:600 10px/1.15 var(--sans);
+    letter-spacing:.02em;
+    opacity:.82;
   }
-  .reader-metadata .reader-detail--icon-only:focus-visible{
-    outline:2px solid var(--accent);
+  .reader-metadata .reader-detail--emblem .reader-detail-value{
+    font:700 15px/1.2 var(--sans);
+    color:inherit;
+    overflow-wrap:anywhere;
   }
-}
-@media (prefers-reduced-motion:reduce){
-  .reader-metadata .reader-detail--icon-only::after{transition:none;transform:none}
 }
