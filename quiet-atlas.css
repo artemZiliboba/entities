@@ -649,9 +649,9 @@ body.reader-open{overflow:hidden}
   .home-hero .intro{max-width:54ch}
 }
 
-/* High-contrast inventory pictogram for the entity type only.
-   Distinct, readable silhouette at small sizes; no visible type label.
-   Description remains available on hover and keyboard focus. */
+/* Restore the existing PNG category illustration inside the circular type badge.
+   Zoom the art inside its clipped slot to compensate for transparent PNG margins.
+   Only the first metadata chip changes; work/tradition chips are untouched. */
 @media (min-width:801px){
   .reader-metadata .reader-detail--icon-only{
     box-sizing:border-box;
@@ -662,8 +662,7 @@ body.reader-open{overflow:hidden}
     min-height:44px;
     flex:0 0 44px;
     padding:4px;
-    border-width:1.5px;
-    border-radius:12px;
+    border-radius:50%;
     overflow:visible;
     outline-offset:3px;
   }
@@ -696,14 +695,24 @@ body.reader-open{overflow:hidden}
     flex:0 0 34px;
     align-items:center;
     justify-content:center;
+    border-radius:50%;
     overflow:hidden;
+    background:rgba(255,255,255,.55);
   }
-  .reader-metadata .reader-detail--icon-only .reader-type-symbol{
+  :root[data-theme="dark"] .reader-metadata .reader-detail--icon-only .reader-detail-icon{
+    background:rgba(255,255,255,.10);
+  }
+  .reader-metadata .reader-detail--icon-only .reader-type-png{
     display:block;
     width:32px;
     height:32px;
+    max-width:none;
+    max-height:none;
     flex:none;
-    color:var(--chip-text,var(--ink));
+    object-fit:contain;
+    object-position:center;
+    transform:scale(1.55);
+    transform-origin:center;
   }
   .reader-metadata .reader-detail--icon-only::after{
     content:attr(data-type-tooltip);
