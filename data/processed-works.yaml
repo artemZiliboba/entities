@@ -1,7 +1,7 @@
 version: 1
 source_of_truth: "data/works/"
-master_sha: "29739994975c11fda14d2c705386706cc9237fa8"
-work_count: 269
+master_sha: "4ca629f5b8aadba2d8d12de15b78c944e615679a"
+work_count: 270
 note: >
   Централизованный реестр уже обработанных произведений. При добавлении нового
   произведения в data/works/ этот файл должен обновляться в том же pull request.
@@ -1051,3 +1051,6 @@ works:
   - id: water-nix-grimm-khm79-1857
     tradition: german-folklore
     path: data/works/german-folklore/water-nix-grimm-khm79-1857.yaml
+  - id: princess-labam-jacobs-1892
+    tradition: indian-folklore
+    path: data/works/indian-folklore/princess-labam-jacobs-1892.yaml
