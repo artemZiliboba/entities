@@ -649,68 +649,94 @@ body.reader-open{overflow:hidden}
   .home-hero .intro{max-width:54ch}
 }
 
-/* The entity type is a game-style inventory emblem:
-   a readable illustration, its permanent label, and a stronger surface.
-   Original PNGs contain generous transparent padding; the bounded zoom
-   makes their actual artwork legible without altering repository assets. */
+/* High-contrast inventory pictogram for the entity type only.
+   Distinct, readable silhouette at small sizes; no visible type label.
+   Description remains available on hover and keyboard focus. */
 @media (min-width:801px){
-  .reader-metadata .reader-detail--emblem{
+  .reader-metadata .reader-detail--icon-only{
     box-sizing:border-box;
-    min-height:58px;
-    max-width:100%;
-    border-radius:999px;
-    overflow:hidden;
+    position:relative;
+    z-index:2;
+    width:44px;
+    height:44px;
+    min-height:44px;
+    flex:0 0 44px;
+    padding:4px;
+    border-width:1.5px;
+    border-radius:12px;
+    overflow:visible;
+    outline-offset:3px;
   }
-  .reader-metadata .reader-details > .reader-detail--emblem:first-child{
-    padding:3px 15px 3px 4px;
+  .reader-metadata .reader-details > .reader-detail--icon-only:first-child{
+    padding:4px;
   }
-  .reader-metadata .reader-detail--emblem dd{
+  .reader-metadata .reader-detail--icon-only dd{
     display:flex;
+    width:100%;
+    height:100%;
     align-items:center;
-    gap:11px;
-    min-width:0;
+    justify-content:center;
+    gap:0;
   }
-  .reader-metadata .reader-detail--emblem .reader-detail-icon{
+  .reader-metadata .reader-detail--icon-only .reader-detail-value{
+    position:absolute;
+    width:1px;
+    height:1px;
+    padding:0;
+    margin:-1px;
+    overflow:hidden;
+    clip:rect(0,0,0,0);
+    white-space:nowrap;
+    border:0;
+  }
+  .reader-metadata .reader-detail--icon-only .reader-detail-icon{
     display:flex;
-    width:50px;
-    height:50px;
-    flex:0 0 50px;
+    width:34px;
+    height:34px;
+    flex:0 0 34px;
     align-items:center;
     justify-content:center;
     overflow:hidden;
-    border-radius:50%;
-    border:1px solid rgba(255,255,255,.25);
-    background:rgba(255,255,255,.42);
   }
-  :root[data-theme="dark"] .reader-metadata .reader-detail--emblem .reader-detail-icon{
-    border-color:rgba(255,255,255,.12);
-    background:rgba(255,255,255,.09);
-  }
-  .reader-metadata .reader-detail--emblem .reader-type-png{
+  .reader-metadata .reader-detail--icon-only .reader-type-symbol{
     display:block;
-    width:48px;
-    height:48px;
-    max-width:none;
-    max-height:none;
+    width:32px;
+    height:32px;
     flex:none;
-    object-fit:contain;
-    object-position:center;
-    transform:scale(1.6);
+    color:var(--chip-text,var(--ink));
   }
-  .reader-metadata .reader-type-caption{
-    display:flex;
-    flex-direction:column;
-    min-width:0;
-    gap:2px;
+  .reader-metadata .reader-detail--icon-only::after{
+    content:attr(data-type-tooltip);
+    position:absolute;
+    left:0;
+    top:calc(100% + 8px);
+    z-index:3;
+    width:max-content;
+    max-width:min(240px,70vw);
+    padding:7px 11px;
+    border:1px solid var(--line);
+    border-radius:5px;
+    background:var(--paper);
+    color:var(--ink);
+    font:12px/1.4 var(--sans);
+    white-space:normal;
+    box-shadow:0 5px 18px rgba(0,0,0,.22);
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transform:translateY(-3px);
+    transition:opacity .15s ease,transform .15s ease,visibility .15s;
   }
-  .reader-metadata .reader-type-kicker{
-    font:600 10px/1.15 var(--sans);
-    letter-spacing:.02em;
-    opacity:.82;
+  .reader-metadata .reader-detail--icon-only:hover::after,
+  .reader-metadata .reader-detail--icon-only:focus-visible::after{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
   }
-  .reader-metadata .reader-detail--emblem .reader-detail-value{
-    font:700 15px/1.2 var(--sans);
-    color:inherit;
-    overflow-wrap:anywhere;
+  .reader-metadata .reader-detail--icon-only:focus-visible{
+    outline:2px solid var(--accent);
   }
+}
+@media (prefers-reduced-motion:reduce){
+  .reader-metadata .reader-detail--icon-only::after{transition:none;transform:none}
 }
