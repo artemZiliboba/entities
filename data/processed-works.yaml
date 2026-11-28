@@ -1,7 +1,7 @@
 version: 1
 source_of_truth: "data/works/"
-master_sha: "4ca629f5b8aadba2d8d12de15b78c944e615679a"
-work_count: 270
+master_sha: "79eefab7895c7a83435a9f9cc4e5f57bb096c595"
+work_count: 271
 note: >
   Централизованный реестр уже обработанных произведений. При добавлении нового
   произведения в data/works/ этот файл должен обновляться в том же pull request.
@@ -1054,3 +1054,6 @@ works:
   - id: princess-labam-jacobs-1892
     tradition: indian-folklore
     path: data/works/indian-folklore/princess-labam-jacobs-1892.yaml
+  - id: glass-coffin-grimm-khm163-1857
+    tradition: german-folklore
+    path: data/works/german-folklore/glass-coffin-grimm-khm163-1857.yaml
