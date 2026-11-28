@@ -649,24 +649,26 @@ body.reader-open{overflow:hidden}
   .home-hero .intro{max-width:54ch}
 }
 
-/* Type metadata: icon-only chip, aligned with neighboring text chips.
-   Image stays clipped inside its inset; tooltip lives on the outer chip. */
+/* High-contrast inventory pictogram for the entity type only.
+   Distinct, readable silhouette at small sizes; no visible type label.
+   Description remains available on hover and keyboard focus. */
 @media (min-width:801px){
   .reader-metadata .reader-detail--icon-only{
+    box-sizing:border-box;
     position:relative;
     z-index:2;
-    box-sizing:border-box;
-    width:36px;
-    height:36px;
-    min-height:36px;
-    flex:0 0 36px;
-    padding:3px;
-    border-radius:999px;
+    width:44px;
+    height:44px;
+    min-height:44px;
+    flex:0 0 44px;
+    padding:4px;
+    border-width:1.5px;
+    border-radius:12px;
     overflow:visible;
     outline-offset:3px;
   }
   .reader-metadata .reader-details > .reader-detail--icon-only:first-child{
-    padding:3px;
+    padding:4px;
   }
   .reader-metadata .reader-detail--icon-only dd{
     display:flex;
@@ -689,27 +691,19 @@ body.reader-open{overflow:hidden}
   }
   .reader-metadata .reader-detail--icon-only .reader-detail-icon{
     display:flex;
-    width:30px;
-    height:30px;
-    flex:0 0 30px;
+    width:34px;
+    height:34px;
+    flex:0 0 34px;
     align-items:center;
     justify-content:center;
-    border-radius:50%;
-    background:rgba(255,255,255,.55);
     overflow:hidden;
   }
-  :root[data-theme="dark"] .reader-metadata .reader-detail--icon-only .reader-detail-icon{
-    background:rgba(255,255,255,.10);
-  }
-  .reader-metadata .reader-detail--icon-only .reader-type-png{
+  .reader-metadata .reader-detail--icon-only .reader-type-symbol{
     display:block;
-    width:28px;
-    height:28px;
-    max-width:100%;
-    max-height:100%;
+    width:32px;
+    height:32px;
     flex:none;
-    object-fit:contain;
-    object-position:center;
+    color:var(--chip-text,var(--ink));
   }
   .reader-metadata .reader-detail--icon-only::after{
     content:attr(data-type-tooltip);
