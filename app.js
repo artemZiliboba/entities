@@ -134,8 +134,21 @@ function entityView(workId, entityId) {
   // Resolve the type image from the same fixed category-to-PNG mapping used by the catalog.
   // Only known filenames from GROUPS are emitted; never interpolate raw entity data in a URL.
   const typeIconFile = GROUPS.find(([id]) => id === entity.type)?.[2];
-  const typeIconMarkup = typeIconFile
-    ? `<img class="reader-type-png" src="assets/icons/${typeIconFile}" width="48" height="48" alt="" aria-hidden="true" decoding="async">`
+  // At chip scale, the detailed section PNGs lose their silhouette.
+  // Use bold, simple vector pictograms ONLY here; catalog PNGs stay unchanged.
+  const typeShapes = {
+    artifact: '<path d="M4 9 8 4h8l4 5-8 12L4 9Z"/><path d="M4 9h16M8 4l4 5 4-5M12 9v12"/>',
+    character: '<circle cx="12" cy="7.5" r="3.5"/><path d="M4.5 21v-2.2c0-3.5 3-5.8 7.5-5.8s7.5 2.3 7.5 5.8V21H4.5Z"/>',
+    creature: '<path d="m7.5 8-3-5 1 8M16.5 8l3-5-1 8"/><path d="M5.5 11c0-4 2.5-6 6.5-6s6.5 2 6.5 6v3c0 4-2.8 7-6.5 7s-6.5-3-6.5-7v-3Z"/><path d="M9 12h.01M15 12h.01M9 17c2 1.5 4 1.5 6 0"/>',
+    location: '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/>',
+    spell: '<path d="m12 2 2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3L12 2Z"/><path d="m18 2 1 2.5L21.5 5.5 19 6.5l-1 2.5"/>',
+    substance: '<path d="M9 2h6M10 2v7l-6 9a2.5 2.5 0 0 0 2.2 4h11.6a2.5 2.5 0 0 0 2.2-4l-6-9V2"/><path d="M7 16h10M10 19h.01M15 18h.01"/>',
+    plant: '<path d="M12 22v-11M12 15C4 15 3 10 3 5c6 0 9 3 9 10ZM12 12c0-7 4-9 9-9 0 6-3 9-9 9Z"/>',
+    animal: '<path d="M8 13c-2 2-3 3.5-3 5.4C5 20.5 6.6 22 8.6 22c1.4 0 2-1 3.4-1s2 1 3.4 1c2 0 3.6-1.5 3.6-3.6 0-1.9-1-3.4-3-5.4-1.4-1.3-2.6-2-4-2s-2.6.7-4 2Z"/><path d="M5 9h.01M9 5h.01M15 5h.01M19 9h.01"/>',
+    phenomenon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.4"/><path d="m13 4-4 8h4l-2 8 5-9h-4l1-7Z"/>'
+  };
+  const typeIconMarkup = typeShapes[entity.type]
+    ? `<svg class="reader-type-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${typeShapes[entity.type]}</svg>`
     : '';
   // Semantic icons distinguish the three primary chips without relying on color alone.
   const detailIcons = [
@@ -157,7 +170,7 @@ function entityView(workId, entityId) {
         </nav></div>
       <details class="reader-metadata" ${window.matchMedia('(min-width:801px)').matches ? 'open' : ''}>
         <summary>Дополнительные сведения</summary>
-        <dl class="reader-details">${details.map(([label,value], i) => `<div class="reader-detail ${i < 3 ? ['reader-detail--type', 'reader-detail--work', 'reader-detail--tradition'][i] : 'reader-detail--extra'}${i === 0 && typeIconFile ? ' reader-detail--emblem' : ''}"><dt>${escapeHtml(label)}</dt><dd>${i < 3 ? `<span class="reader-detail-icon" aria-hidden="true">${detailIcons[i]}</span>` : ''}${i === 0 && typeIconFile ? `<span class="reader-type-caption"><span class="reader-type-kicker">Тип сущности</span><span class="reader-detail-value">${escapeHtml(value || '—')}</span></span>` : `<span class="reader-detail-value">${escapeHtml(value || '—')}</span>`}</dd></div>`).join('')}</dl>
+        <dl class="reader-details">${details.map(([label,value], i) => `<div class="reader-detail ${i < 3 ? ['reader-detail--type', 'reader-detail--work', 'reader-detail--tradition'][i] : 'reader-detail--extra'}${i === 0 && typeIconFile ? ' reader-detail--icon-only' : ''}"${i === 0 && typeIconFile ? ` tabindex="0" aria-label="Тип: ${escapeHtml(value)}" data-type-tooltip="Тип: ${escapeHtml(value)}"` : ''}><dt>${escapeHtml(label)}</dt><dd>${i < 3 ? `<span class="reader-detail-icon" aria-hidden="true">${detailIcons[i]}</span>` : ''}<span class="reader-detail-value">${escapeHtml(value || '—')}</span></dd></div>`).join('')}</dl>
       </details>
       <div class="reader-scroll" tabindex="0" aria-label="Прокручиваемое описание сущности">
         <p id="readerDescription">${escapeHtml(entity.description || 'Описание пока не добавлено.')}</p>
