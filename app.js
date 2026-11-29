@@ -111,18 +111,49 @@ function homeView(active = 'works') {
       : entities.map(entity => ({name:entity.name || entity.id, meta:entity.work.title || entity.work.id, metaUrl:href('work',entity.work.id), url:href('entity',entity.work.id,entity.id)})), rowContent, active === 'works' ? 'work-list' : 'work-list entity-catalog-list') : '<p class="empty">Ничего не найдено.</p>'}</section>`;
 }
 
+// Keep the work roster and the reader's previous/next order consistent.
+const WORK_TYPE_ORDER = ['character','artifact','creature','animal','location','spell','substance','plant','phenomenon'];
+function workEntitiesSorted(work) {
+  return [...(work?.entities || [])].sort((a,b) => {
+    const rankA = WORK_TYPE_ORDER.indexOf(a.type), rankB = WORK_TYPE_ORDER.indexOf(b.type);
+    const diff = (rankA < 0 ? WORK_TYPE_ORDER.length : rankA) - (rankB < 0 ? WORK_TYPE_ORDER.length : rankB);
+    return diff || safe(a.name).localeCompare(safe(b.name),'ru');
+  });
+}
+
 function workView(id) {
   const work = state.works.find(item => item.id === id);
   if (!work) return notFound();
-  const entities = [...(work.entities || [])].sort((a,b) => safe(a.name).localeCompare(safe(b.name),'ru'));
-  const rows = entities.map(entity => ({name:entity.name || entity.id, meta:TYPES[entity.type] || humanize(entity.type), url:href('entity',work.id,entity.id)}));
+  const entities = workEntitiesSorted(work);
+  const counts = new Map();
+  entities.forEach(entity => counts.set(entity.type, (counts.get(entity.type) || 0) + 1));
+  const filters = [
+    `<button class="work-type-filter is-active" type="button" data-work-filter="all" aria-pressed="true">Все <span class="work-filter-count">${entities.length}</span></button>`,
+    ...WORK_TYPE_ORDER.filter(type => counts.has(type)).map(type => {
+      const group = GROUPS.find(([key]) => key === type);
+      const label = group?.[1] || humanize(type);
+      return `<button class="work-type-filter" type="button" data-work-filter="${escapeHtml(type)}" aria-pressed="false">${group ? icon(group[2]) : ''}<span>${escapeHtml(label)}</span><span class="work-filter-count">${counts.get(type)}</span></button>`;
+    })
+  ].join('');
+  const rows = entities.map(entity => {
+    const group = GROUPS.find(([key]) => key === entity.type);
+    const type = TYPES[entity.type] || humanize(entity.type);
+    const name = entity.name || entity.id;
+    return `<li class="work-entity-item" data-work-entity-type="${escapeHtml(entity.type)}">
+      <a class="work-entity-link" href="${href('entity',work.id,entity.id)}">
+        <span class="work-entity-icon">${group ? icon(group[2]) : ''}</span>
+        <span class="work-entity-name">${escapeHtml(name)}</span>
+        <span class="work-entity-type">${escapeHtml(type)}</span>
+        <span class="work-entity-arrow" aria-hidden="true">→</span>
+      </a></li>`;
+  }).join('');
   return `<section class="work-page"><div class="work-intro"><a class="back" href="#/">Все произведения</a><span class="eyebrow">Произведение · Каталог сущностей</span><h1>${escapeHtml(work.title || work.id)}</h1><p class="subhead">${entities.length} сущностей</p></div>
-    ${entities.length ? alphabetList(rows, rowContent, 'entity-list') : '<p class="empty">Сущности пока не добавлены.</p>'}</section>`;
+    ${entities.length ? `<div class="work-entity-browser"><div class="work-type-filters" role="group" aria-label="Фильтр сущностей по типу">${filters}</div><ol class="work-entity-list">${rows}</ol><p class="work-entity-empty" hidden>Нет сущностей выбранного типа.</p></div>` : '<p class="empty">Сущности пока не добавлены.</p>'}</section>`;
 }
 
 function entityView(workId, entityId) {
   const work = state.works.find(item => item.id === workId);
-  const entities = [...(work?.entities || [])].sort((a,b) => safe(a.name).localeCompare(safe(b.name),'ru'));
+  const entities = workEntitiesSorted(work);
   const entity = entities.find(item => item.id === entityId);
   if (!work || !entity) return '';
   const index = entities.indexOf(entity);
@@ -320,6 +351,27 @@ function aboutView() { return `<a class="back" href="#/">На главную</a>
 function notFound() { return '<h1>Страница не найдена</h1><p><a href="#/">Вернуться на главную</a></p>'; }
 
 let alphabetScrollCleanup = null;
+// Filter only the open work roster; leave the alphabetized global catalog intact.
+app.addEventListener('click', event => {
+  const button = event.target.closest('button[data-work-filter]');
+  if (!button || !app.contains(button)) return;
+  const browser = button.closest('.work-entity-browser');
+  if (!browser) return;
+  const selected = button.dataset.workFilter;
+  browser.querySelectorAll('button[data-work-filter]').forEach(item => {
+    const active = item === button;
+    item.classList.toggle('is-active',active);
+    item.setAttribute('aria-pressed',String(active));
+  });
+  let visible = 0;
+  browser.querySelectorAll('.work-entity-item').forEach(item => {
+    item.hidden = selected !== 'all' && item.dataset.workEntityType !== selected;
+    if (!item.hidden) visible += 1;
+  });
+  const empty = browser.querySelector('.work-entity-empty');
+  if (empty) empty.hidden = visible > 0;
+});
+
 function render() {
   if (!state.ready) return;
   const parts = routeParts();
