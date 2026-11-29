@@ -1,7 +1,7 @@
 version: 1
 source_of_truth: "data/works/"
-master_sha: "19be692c16fb84fe992778806f58f282b76241e9"
-work_count: 274
+master_sha: "62a85583e4941cca946da8c0ad8430c348a3d5d9"
+work_count: 275
 note: >
   Централизованный реестр уже обработанных произведений. При добавлении нового
   произведения в data/works/ этот файл должен обновляться в том же pull request.
@@ -1066,3 +1066,6 @@ works:
   - id: beasts-serpents-first-came-barker-1917
     tradition: west-african-folklore
     path: data/works/west-african-folklore/beasts-serpents-first-came-barker-1917.yaml
+  - id: great-stone-fire-eater-griffis-1922
+    tradition: korean-folklore
+    path: data/works/korean-folklore/great-stone-fire-eater-griffis-1922.yaml
