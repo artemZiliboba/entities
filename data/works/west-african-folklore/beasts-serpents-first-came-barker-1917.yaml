@@ -1,0 +1,79 @@
+id: beasts-serpents-first-came-barker-1917
+title: "Как звери и змеи впервые появились на свет"
+original_title: "How Beasts and Serpents First Came into the World"
+kind: folktale
+tradition:
+  - west-african-folklore
+collection: "W. H. Barker and Cecilia Sinclair, West African Folk-Tales (1917), I: Anansi, or Spider, Tales, XVI"
+source:
+  title: "West African Folk-Tales (1917), XVI «How Beasts and Serpents First Came into the World», с. 89–95"
+  url: "https://www.gutenberg.org/files/66923/66923-h/66923-h.htm"
+  note: >
+    Взята полностью сказка XVI из раздела I «Anansi, or Spider, Tales»
+    издания West African Folk-Tales, собранного и составленного
+    W. H. Barker и Cecilia Sinclair (London, George G. Harrap & Co., 1917),
+    с. 89–95. Это отдельная версия из сборника преданий Золотого Берега;
+    соседние сказки об Ананси и другие варианты не смешивались.
+
+entities:
+  - id: anansi-the-spider
+    name: "Ананси — паук-хитрец"
+    type: animal
+    description: >
+      Говорящий паук, отец Квеку Цина. Узнав о барабане сына,
+      который создаёт еду, Ананси отправляется в подземный город
+      за таким же даром. Он намеренно нарушает указания старухи:
+      выбирает неподходящий ямс, отказывается соблюдать её запрет
+      и забирает барабан с предупреждающим звуком «дон-дон».
+      Когда он играет перед жителями деревни, вместо пищи
+      появляются прежде невиданные на земле дикие звери и змеи.
+    tags:
+      - talking-animal
+      - trickster
+      - anansi
+
+  - id: speaking-yams-of-hidden-garden
+    name: "Говорящие ямсы подземного сада"
+    type: plant
+    description: >
+      Ямсы в саду подземного города обращаются к проходящим людям
+      с просьбами выкопать их или оставить в земле. Старуха
+      советует выбрать тот, который просит его не трогать,
+      очистить и варить кожуру: при варке она превращается
+      в съедобный ямс. Ананси берёт другой ямс и поначалу
+      варит мякоть вместо кожуры, отчего она становится камнями.
+      Чудесные свойства объединены в запись о растениях сада.
+    tags:
+      - talking-plant
+      - transformation
+      - supernatural-food
+
+  - id: ding-ding-food-drum
+    name: "Барабан «динь-динь», создающий пищу"
+    type: artifact
+    description: >
+      Волшебный барабан из сада в подземном городе, который
+      при касании отзывается звуком «динь-динь». Старуха
+      советует выбрать именно его: при ударах он вызывает
+      множество разнообразной еды. Квеку Цин кормит с его
+      помощью свою семью, а на следующий день и жителей деревни.
+    tags:
+      - magical-instrument
+      - food-creation
+      - abundance
+
+  - id: dong-dong-beast-drum
+    name: "Барабан «дон-дон», выпускающий зверей и змей"
+    type: artifact
+    description: >
+      Другой чудесный барабан из того же сада, который
+      при касании звучит «дон-дон». Несмотря на прямое
+      предупреждение старухи, Ананси выбирает именно его.
+      Когда он начинает бить в барабан перед собравшейся
+      деревней, вместо еды появляются множества невиданных
+      прежде зверей и змей. Они разбегаются и, согласно
+      сказке, с тех пор обитают в диких лесах.
+    tags:
+      - magical-instrument
+      - animal-origins
+      - supernatural-summoning
