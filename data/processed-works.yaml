@@ -1,7 +1,7 @@
 version: 1
 source_of_truth: "data/works/"
-master_sha: "2fb95b0f77e26d164318ffc2567fe3df4e0fb4b1"
-work_count: 276
+master_sha: "b424ebbd98166fe61cc2a29f1b2a620161b033c0"
+work_count: 277
 note: >
   Централизованный реестр уже обработанных произведений. При добавлении нового
   произведения в data/works/ этот файл должен обновляться в том же pull request.
@@ -1072,3 +1072,6 @@ works:
   - id: magic-peach-griffis-1922
     tradition: korean-folklore
     path: data/works/korean-folklore/magic-peach-griffis-1922.yaml
+  - id: loving-laili-jacobs-1892
+    tradition: indian-folklore
+    path: data/works/indian-folklore/loving-laili-jacobs-1892.yaml
