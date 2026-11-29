@@ -857,3 +857,21 @@ body.reader-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .work-type-filter,.work-entity-link{transition:none}
 }
+
+/* The reader identifies whether arrows traverse a category or one work. */
+.reader-nav .reader-counter:has(.reader-scope){
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  min-width:92px;
+}
+.reader-scope{
+  display:block;
+  max-width:136px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  color:var(--accent);
+  font:600 11px/1.15 var(--sans);
+}

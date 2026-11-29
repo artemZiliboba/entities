@@ -108,7 +108,7 @@ function homeView(active = 'works') {
     <section class="catalog-section"><div class="catalog-heading"><h2>${query ? 'Результаты поиска' : group[1]}</h2><span>${count}</span></div>
     ${count ? alphabetList(active === 'works'
       ? works.map(work => ({name:work.title || work.id, meta:`${(work.entities || []).length} сущностей`, url:href('work',work.id)}))
-      : entities.map(entity => ({name:entity.name || entity.id, meta:entity.work.title || entity.work.id, metaUrl:href('work',entity.work.id), url:href('entity',entity.work.id,entity.id)})), rowContent, active === 'works' ? 'work-list' : 'work-list entity-catalog-list') : '<p class="empty">Ничего не найдено.</p>'}</section>`;
+      : entities.map(entity => ({name:entity.name || entity.id, meta:entity.work.title || entity.work.id, metaUrl:href('work',entity.work.id), url:href('entity',entity.work.id,entity.id,'type',active)})), rowContent, active === 'works' ? 'work-list' : 'work-list entity-catalog-list') : '<p class="empty">Ничего не найдено.</p>'}</section>`;
 }
 
 // Keep the work roster and the reader's previous/next order consistent.
@@ -151,13 +151,24 @@ function workView(id) {
     ${entities.length ? `<div class="work-entity-browser"><div class="work-type-filters" role="group" aria-label="Фильтр сущностей по типу">${filters}</div><ol class="work-entity-list">${rows}</ol><p class="work-entity-empty" hidden>Нет сущностей выбранного типа.</p></div>` : '<p class="empty">Сущности пока не добавлены.</p>'}</section>`;
 }
 
-function entityView(workId, entityId) {
+function entityView(workId, entityId, scopeType = null) {
   const work = state.works.find(item => item.id === workId);
-  const entities = workEntitiesSorted(work);
-  const entity = entities.find(item => item.id === entityId);
+  const entity = work?.entities?.find(item => item.id === entityId);
   if (!work || !entity) return '';
-  const index = entities.indexOf(entity);
-  const prev = entities[index - 1], next = entities[index + 1];
+  // Links from a category keep the category in their URL; links from a work
+  // retain the work roster. Never apply a different category to the entity.
+  const activeType = scopeType === entity.type && GROUPS.some(([id]) => id === scopeType) ? scopeType : null;
+  const browseItems = activeType
+    ? getEntities(activeType).sort((a,b) => safe(a.name).localeCompare(safe(b.name),'ru'))
+    : workEntitiesSorted(work).map(item => ({...item, work}));
+  const index = browseItems.findIndex(item => item.id === entityId && item.work.id === workId);
+  if (index < 0) return '';
+  const prev = browseItems[index - 1], next = browseItems[index + 1];
+  const scopeLabel = activeType ? GROUPS.find(([id]) => id === activeType)?.[1] : null;
+  const scopeName = scopeLabel || 'сущности произведения';
+  const browseHref = item => item
+    ? (activeType ? href('entity',item.work.id,item.id,'type',activeType) : href('entity',item.work.id,item.id))
+    : '';
   const aliases = Array.isArray(entity.aliases) ? entity.aliases.join(', ') : '';
   const traditions = (Array.isArray(work.tradition) ? work.tradition : [work.tradition]).filter(Boolean).map(humanize).join(', ');
   const details = [['Тип', TYPES[entity.type] || humanize(entity.type)], ['Произведение', work.title || work.id], ['Традиция', traditions],
@@ -177,7 +188,7 @@ function entityView(workId, entityId) {
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-9 0-15 4-15 11a5 5 0 0 0 5 5c7 0 11-6 10-16Z"/><path d="M4 21c3-5 7-8 13-11"/></svg>'
   ];
   const arrow = (target, label, symbol) => target
-    ? `<a class="reader-arrow" href="${href('entity',work.id,target.id)}" aria-label="${escapeHtml(label + ': ' + (target.name || target.id))}">${symbol}</a>`
+    ? `<a class="reader-arrow" href="${browseHref(target)}" aria-label="${escapeHtml(label + ': ' + (target.name || target.id))}">${symbol}</a>`
     : `<span class="reader-arrow is-disabled" aria-disabled="true">${symbol}</span>`;
   return `<div class="reader-overlay" id="readerOverlay">
     <div class="reader-shade" data-reader-close></div>
@@ -185,8 +196,8 @@ function entityView(workId, entityId) {
       <header class="reader-head"><span class="reader-brand">Энциклопедия сущностей</span>
         <button type="button" class="reader-close" data-reader-close aria-label="Закрыть карточку">×</button></header>
       <div class="reader-titlebar"><h1 id="readerTitle">${escapeHtml(entity.name || entity.id)}</h1>
-        <nav class="reader-nav" aria-label="Переключение сущностей">
-          ${arrow(prev,'Предыдущая сущность','←')}<span class="reader-counter">${index + 1} / ${entities.length}</span>${arrow(next,'Следующая сущность','→')}
+        <nav class="reader-nav" aria-label="Переключение: ${escapeHtml(scopeName)}">
+          ${arrow(prev,'Предыдущая сущность','←')}<span class="reader-counter" aria-label="${escapeHtml(scopeName)}: ${index + 1} из ${browseItems.length}">${scopeLabel ? `<span class="reader-scope">${escapeHtml(scopeLabel)}</span>` : ''}${index + 1} / ${browseItems.length}</span>${arrow(next,'Следующая сущность','→')}
         </nav></div>
       <details class="reader-metadata" ${window.matchMedia('(min-width:801px)').matches ? 'open' : ''}>
         <summary>Дополнительные сведения</summary>
@@ -197,8 +208,8 @@ function entityView(workId, entityId) {
       </div>
       <footer class="reader-foot"><span class="reader-shortcuts"><kbd>←</kbd><kbd>→</kbd> Переключить <kbd>Esc</kbd> Закрыть</span>
         <a class="reader-work-link" href="${href('work',work.id)}">Открыть произведение <span aria-hidden="true">↗</span></a>
-        <nav class="reader-mobile-nav" aria-label="Переключение сущностей">
-          ${arrow(prev,'Предыдущая сущность','←')}<span class="reader-counter" aria-label="Сущность ${index + 1} из ${entities.length}">${index + 1} / ${entities.length}</span>${arrow(next,'Следующая сущность','→')}
+        <nav class="reader-mobile-nav" aria-label="Переключение: ${escapeHtml(scopeName)}">
+          ${arrow(prev,'Предыдущая сущность','←')}<span class="reader-counter" aria-label="${escapeHtml(scopeName)}: ${index + 1} из ${browseItems.length}">${index + 1} / ${browseItems.length}</span>${arrow(next,'Следующая сущность','→')}
         </nav></footer>
     </section></div>`;
 }
@@ -229,9 +240,11 @@ function syncReader(parts) {
     }
     return false;
   }
+  // Deep links should land back on the corresponding context, too.
+  const directType = parts[3] === 'type' && GROUPS.some(([id]) => id === parts[4]) ? parts[4] : null;
   if (!readerOpen && !app.innerHTML.trim()) {
-    app.innerHTML = workView(parts[1]);
-    lastContentHash = href('work',parts[1]);
+    app.innerHTML = directType ? homeView(directType) : workView(parts[1]);
+    lastContentHash = directType ? href('group',directType) : href('work',parts[1]);
     initAlphabetNavigation();
   }
   if (!readerOpen) {
@@ -239,7 +252,7 @@ function syncReader(parts) {
     readerReturnScroll = window.scrollY;
     readerOpen = true;
   }
-  const content = entityView(parts[1],parts[2]);
+  const content = entityView(parts[1],parts[2],directType);
   if (!content) { location.hash = readerReturnHash; return true; }
   old?.remove();
   document.getElementById('siteContent').insertAdjacentHTML('beforeend',content);
