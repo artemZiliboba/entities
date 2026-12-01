@@ -1,7 +1,7 @@
 version: 1
 source_of_truth: "data/works/"
-master_sha: "b424ebbd98166fe61cc2a29f1b2a620161b033c0"
-work_count: 277
+master_sha: "6acb2e1411b0bda3fa9dac4a7f96f12e4a3d7ff3"
+work_count: 278
 note: >
   Централизованный реестр уже обработанных произведений. При добавлении нового
   произведения в data/works/ этот файл должен обновляться в том же pull request.
@@ -1075,3 +1075,6 @@ works:
   - id: loving-laili-jacobs-1892
     tradition: indian-folklore
     path: data/works/indian-folklore/loving-laili-jacobs-1892.yaml
+  - id: singing-springing-lark-grimm-khm88-1857
+    tradition: german-folklore
+    path: data/works/german-folklore/singing-springing-lark-grimm-khm88-1857.yaml
