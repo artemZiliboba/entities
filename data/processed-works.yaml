@@ -1,7 +1,7 @@
 version: 1
 source_of_truth: "data/works/"
-master_sha: "6acb2e1411b0bda3fa9dac4a7f96f12e4a3d7ff3"
-work_count: 278
+master_sha: "c13307c49caa369404c05abfe86f16918d7f8559"
+work_count: 279
 note: >
   Централизованный реестр уже обработанных произведений. При добавлении нового
   произведения в data/works/ этот файл должен обновляться в том же pull request.
@@ -1078,3 +1078,6 @@ works:
   - id: singing-springing-lark-grimm-khm88-1857
     tradition: german-folklore
     path: data/works/german-folklore/singing-springing-lark-grimm-khm88-1857.yaml
+  - id: gifts-of-little-people-grimm-khm182-1857
+    tradition: german-folklore
+    path: data/works/german-folklore/gifts-of-little-people-grimm-khm182-1857.yaml
