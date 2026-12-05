@@ -1,0 +1,57 @@
+id: self-grinding-stone-barker-1917
+title: "Жернов, который молол муку сам собой"
+original_title: "The Grinding-Stone That Ground Flour by Itself"
+kind: folktale
+tradition:
+  - west-african-folklore
+collection: "W. H. Barker and Cecilia Sinclair, West African Folk-Tales (1917), I: Anansi, or Spider, Tales, XIII"
+source:
+  title: "West African Folk-Tales (1917), XIII «The Grinding-Stone That Ground Flour by Itself», с. 81–85"
+  url: "https://www.gutenberg.org/files/66923/66923-h/66923-h.htm"
+  note: >
+    Использована вся сказка XIII «The Grinding-Stone That Ground
+    Flour by Itself» из части I «Anansi, or Spider, Tales»
+    сборника W. H. Barker и Cecilia Sinclair, West African
+    Folk-Tales (London: George G. Harrap & Company, 1917),
+    страницы 81–85, от заголовка XIII до начала XIV.
+    Не смешаны другие истории об Ананси из сборника.
+
+entities:
+  - id: anansi-the-spider
+    name: "Ананси — говорящий паук-хитрец"
+    type: animal
+    description: >
+      Говорящий паук, который во время голода
+      выведывает у своего двоюродного брата Кофи
+      место, где находится чудесный жернов.
+      Чтобы отследить путь Кофи, Ананси проделывает
+      отверстие в его сумке и насыпает туда золу.
+      Вместо того чтобы брать лишь необходимую муку,
+      он забирает жернов, носит его на голове
+      и продаёт муку по деревням. В конце жернов
+      не позволяет снять себя и своей тяжестью
+      раздавливает Ананси. Собственного колдовства
+      у паука эта версия сказки не описывает.
+    tags:
+      - talking-animal
+      - trickster
+      - anansi
+
+  - id: self-grinding-talking-stone
+    name: "Самомелющий говорящий жернов"
+    type: artifact
+    description: >
+      Чудесный камень в лесу, который самостоятельно
+      мелет муку и даёт Кофи возможность прокормить
+      семью во время голода. Когда Ананси уносит
+      камень на голове, тот разговаривает с ним
+      и требует вернуть его на место. Ананси
+      не слушает, продаёт произведённую муку
+      и набивает сумку деньгами. Дома камень
+      намертво прилипает к его голове и своей
+      тяжестью раздавливает паука. Все эти свойства
+      принадлежат одному и тому же жернову.
+    tags:
+      - animated-object
+      - speaking-object
+      - food-production
