@@ -1,7 +1,7 @@
 version: 1
 source_of_truth: "data/works/"
-master_sha: "06567024a59ab1464df78561d527531d4aa80cce"
-work_count: 280
+master_sha: "4db0b82d2deb01738475d4b4c13bad711efba381"
+work_count: 281
 note: >
   Централизованный реестр уже обработанных произведений. При добавлении нового
   произведения в data/works/ этот файл должен обновляться в том же pull request.
@@ -1084,3 +1084,6 @@ works:
   - id: thunder-and-anansi-barker-1917
     tradition: west-african-folklore
     path: data/works/west-african-folklore/thunder-and-anansi-barker-1917.yaml
+  - id: self-grinding-stone-barker-1917
+    tradition: west-african-folklore
+    path: data/works/west-african-folklore/self-grinding-stone-barker-1917.yaml
