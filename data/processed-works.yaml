@@ -1,7 +1,7 @@
 version: 1
 source_of_truth: "data/works/"
-master_sha: "c13307c49caa369404c05abfe86f16918d7f8559"
-work_count: 279
+master_sha: "06567024a59ab1464df78561d527531d4aa80cce"
+work_count: 280
 note: >
   Централизованный реестр уже обработанных произведений. При добавлении нового
   произведения в data/works/ этот файл должен обновляться в том же pull request.
@@ -1081,3 +1081,6 @@ works:
   - id: gifts-of-little-people-grimm-khm182-1857
     tradition: german-folklore
     path: data/works/german-folklore/gifts-of-little-people-grimm-khm182-1857.yaml
+  - id: thunder-and-anansi-barker-1917
+    tradition: west-african-folklore
+    path: data/works/west-african-folklore/thunder-and-anansi-barker-1917.yaml
