@@ -1,7 +1,7 @@
 version: 1
 source_of_truth: "data/works/"
-master_sha: "1d00e54271f3554b7f2966b6cf19a474d947c214"
-work_count: 282
+master_sha: "66c46a949edb07aef427261ee50735406f83a4c6"
+work_count: 283
 note: >
   Централизованный реестр уже обработанных произведений. При добавлении нового
   произведения в data/works/ этот файл должен обновляться в том же pull request.
@@ -1090,3 +1090,6 @@ works:
   - id: three-black-princesses-grimm-khm137-1857
     tradition: german-folklore
     path: data/works/german-folklore/three-black-princesses-grimm-khm137-1857.yaml
+  - id: bearskin-grimm-khm101-1857
+    tradition: german-folklore
+    path: data/works/german-folklore/bearskin-grimm-khm101-1857.yaml
