@@ -1,7 +1,7 @@
 version: 1
 source_of_truth: "data/works/"
-master_sha: "c9b7c11315839e47cc44ff3d6eb45c272b07ba27"
-work_count: 284
+master_sha: "69bbd3c39e5501a2dcfee9cafcc2cfc5a1118df7"
+work_count: 285
 note: >
   Централизованный реестр уже обработанных произведений. При добавлении нового
   произведения в data/works/ этот файл должен обновляться в том же pull request.
@@ -1096,3 +1096,6 @@ works:
   - id: prince-yamato-take-ozaki-1908
     tradition: japanese-folklore
     path: data/works/japanese-folklore/prince-yamato-take-ozaki-1908.yaml
+  - id: conn-eda-golden-apples-of-lough-erne-yeats
+    tradition: irish-folklore
+    path: data/works/irish-folklore/conn-eda-golden-apples-of-lough-erne-yeats.yaml
