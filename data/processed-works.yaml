@@ -1,7 +1,7 @@
 version: 1
 source_of_truth: "data/works/"
-master_sha: "66c46a949edb07aef427261ee50735406f83a4c6"
-work_count: 283
+master_sha: "c9b7c11315839e47cc44ff3d6eb45c272b07ba27"
+work_count: 284
 note: >
   Централизованный реестр уже обработанных произведений. При добавлении нового
   произведения в data/works/ этот файл должен обновляться в том же pull request.
@@ -1093,3 +1093,6 @@ works:
   - id: bearskin-grimm-khm101-1857
     tradition: german-folklore
     path: data/works/german-folklore/bearskin-grimm-khm101-1857.yaml
+  - id: prince-yamato-take-ozaki-1908
+    tradition: japanese-folklore
+    path: data/works/japanese-folklore/prince-yamato-take-ozaki-1908.yaml
