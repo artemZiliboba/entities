@@ -1,7 +1,7 @@
 version: 1
 source_of_truth: "data/works/"
-master_sha: "3978f3d5872964bbbbc798df5da4128b3da135ae"
-work_count: 286
+master_sha: "a4079b4d8816b7f7a4c54265c7cb1040d0809c72"
+work_count: 287
 note: >
   Централизованный реестр уже обработанных произведений. При добавлении нового
   произведения в data/works/ этот файл должен обновляться в том же pull request.
@@ -1102,3 +1102,6 @@ works:
   - id: drummer-grimm-khm193-1857
     tradition: german-folklore
     path: data/works/german-folklore/drummer-grimm-khm193-1857.yaml
+  - id: white-duck-afanasyev-265
+    tradition: russian-folklore
+    path: data/works/russian-folklore/white-duck-afanasyev-265.yaml
