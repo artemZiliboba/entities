@@ -1,7 +1,7 @@
 version: 1
 source_of_truth: "data/works/"
-master_sha: "a4079b4d8816b7f7a4c54265c7cb1040d0809c72"
-work_count: 287
+master_sha: "6bc84c324cf317c6bdf8be9eb171d17b9407fceb"
+work_count: 288
 note: >
   Централизованный реестр уже обработанных произведений. При добавлении нового
   произведения в data/works/ этот файл должен обновляться в том же pull request.
@@ -1105,3 +1105,6 @@ works:
   - id: white-duck-afanasyev-265
     tradition: russian-folklore
     path: data/works/russian-folklore/white-duck-afanasyev-265.yaml
+  - id: old-woman-in-the-wood-grimm-khm123-1857
+    tradition: german-folklore
+    path: data/works/german-folklore/old-woman-in-the-wood-grimm-khm123-1857.yaml
