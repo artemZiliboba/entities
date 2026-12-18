@@ -1,7 +1,7 @@
 version: 1
 source_of_truth: "data/works/"
-master_sha: "69bbd3c39e5501a2dcfee9cafcc2cfc5a1118df7"
-work_count: 285
+master_sha: "3978f3d5872964bbbbc798df5da4128b3da135ae"
+work_count: 286
 note: >
   Централизованный реестр уже обработанных произведений. При добавлении нового
   произведения в data/works/ этот файл должен обновляться в том же pull request.
@@ -1099,3 +1099,6 @@ works:
   - id: conn-eda-golden-apples-of-lough-erne-yeats
     tradition: irish-folklore
     path: data/works/irish-folklore/conn-eda-golden-apples-of-lough-erne-yeats.yaml
+  - id: drummer-grimm-khm193-1857
+    tradition: german-folklore
+    path: data/works/german-folklore/drummer-grimm-khm193-1857.yaml
