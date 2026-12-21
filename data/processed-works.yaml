@@ -1,7 +1,7 @@
 version: 1
 source_of_truth: "data/works/"
-master_sha: "6bc84c324cf317c6bdf8be9eb171d17b9407fceb"
-work_count: 288
+master_sha: "0cb073792e518dbda26d1c4ce9d782463a2ef954"
+work_count: 289
 note: >
   Централизованный реестр уже обработанных произведений. При добавлении нового
   произведения в data/works/ этот файл должен обновляться в том же pull request.
@@ -1108,3 +1108,6 @@ works:
   - id: old-woman-in-the-wood-grimm-khm123-1857
     tradition: german-folklore
     path: data/works/german-folklore/old-woman-in-the-wood-grimm-khm123-1857.yaml
+  - id: forest-witch-larec-skazok
+    tradition: jewish-folklore
+    path: data/works/jewish-folklore/forest-witch-larec-skazok.yaml
